@@ -21,4 +21,5 @@ jobs:
             echo "::error::Short-link service returned an unexpected response."
             exit 1
           fi
+          echo "Short link: $short_url"
           echo "Short link: $short_url" >> "$GITHUB_STEP_SUMMARY"
