@@ -7,21 +7,21 @@ const tiers = [
 ];
 
 const restaurants = [
-  { id: "kfc", name: "كنتاكي", subtitle: "KFC", icon: "🍗", color: "#d83739" },
-  { id: "shawaya", name: "شواية الخليج", subtitle: "Shawaya Al Khaleej", icon: "🍗", color: "#b55b32" },
-  { id: "hardees", name: "هارديز", subtitle: "Hardee's", icon: "🍔", color: "#db5940" },
-  { id: "shawarmer", name: "شاورمر", subtitle: "Shawarmer", icon: "🌯", color: "#9461bd" },
-  { id: "albaik", name: "البيك", subtitle: "Albaik", icon: "🍗", color: "#e5aa35" },
-  { id: "burgerizzr", name: "برغرايزر", subtitle: "Burgerizzr", icon: "🍔", color: "#56a37c" },
-  { id: "mcdonalds", name: "ماكدونالدز", subtitle: "McDonald's", icon: "🍟", color: "#e34646" },
-  { id: "kudu", name: "كودو", subtitle: "Kudu", icon: "🥪", color: "#dc8b45" },
-  { id: "pizza-hut", name: "بيتزا هت", subtitle: "Pizza Hut", icon: "🍕", color: "#d6424a" },
-  { id: "dominos", name: "دومينوز بيتزا", subtitle: "Domino's Pizza", icon: "🍕", color: "#5278ce" },
-  { id: "altazaj", name: "الطازج", subtitle: "Al Tazaj", icon: "🍗", color: "#5ba477" },
-  { id: "romansiah", name: "الرومانسية", subtitle: "Al Romansiah", icon: "🍚", color: "#b2855d" },
-  { id: "subway", name: "صب واي", subtitle: "Subway", icon: "🥪", color: "#64ae61" },
-  { id: "herfy", name: "هرفي", subtitle: "Herfy", icon: "🍔", color: "#42a9b5" },
-  { id: "burger-king", name: "برجر كينج", subtitle: "Burger King", icon: "🍔", color: "#d87a43" },
+  { id: "kfc", name: "كنتاكي", subtitle: "KFC", logo: "assets/logos/kfc.svg", mark: "K", color: "#d83739" },
+  { id: "shawaya", name: "شواية الخليج", subtitle: "Shawaya Al Khaleej", mark: "ش", color: "#b55b32" },
+  { id: "hardees", name: "هارديز", subtitle: "Hardee's", mark: "H", color: "#db5940" },
+  { id: "shawarmer", name: "شاورمر", subtitle: "Shawarmer", logo: "assets/logos/shawarmer.svg", mark: "ش", color: "#9461bd" },
+  { id: "albaik", name: "البيك", subtitle: "Albaik", logo: "assets/logos/albaik.svg", mark: "ب", color: "#e5aa35" },
+  { id: "burgerizzr", name: "برغرايزر", subtitle: "Burgerizzr", mark: "B", color: "#56a37c" },
+  { id: "mcdonalds", name: "ماكدونالدز", subtitle: "McDonald's", logo: "assets/logos/mcdonalds.svg", mark: "M", color: "#e34646" },
+  { id: "kudu", name: "كودو", subtitle: "Kudu", logo: "assets/logos/kudu.svg", mark: "K", color: "#dc8b45" },
+  { id: "pizza-hut", name: "بيتزا هت", subtitle: "Pizza Hut", logo: "assets/logos/pizza-hut.svg", mark: "P", color: "#d6424a" },
+  { id: "dominos", name: "دومينوز بيتزا", subtitle: "Domino's Pizza", logo: "assets/logos/dominos.svg", mark: "D", color: "#5278ce" },
+  { id: "altazaj", name: "الطازج", subtitle: "Al Tazaj", mark: "ط", color: "#5ba477" },
+  { id: "romansiah", name: "الرومانسية", subtitle: "Al Romansiah", logo: "assets/logos/romansiah.svg", mark: "ر", color: "#b2855d" },
+  { id: "subway", name: "صب واي", subtitle: "Subway", logo: "assets/logos/subway.svg", mark: "S", color: "#64ae61" },
+  { id: "herfy", name: "هرفي", subtitle: "Herfy", mark: "هـ", color: "#42a9b5" },
+  { id: "burger-king", name: "برجر كينج", subtitle: "Burger King", logo: "assets/logos/burger-king.svg", mark: "B", color: "#d87a43" },
 ];
 
 const storageKey = "t7l7o-saudi-restaurant-tier-list-v1";
@@ -67,11 +67,14 @@ function restore() {
 
 function cardMarkup(restaurant, isPlaced = false) {
   const isSelected = selectedId === restaurant.id;
+  const visual = restaurant.logo
+    ? `<img class="restaurant-logo" src="${restaurant.logo}" alt="" loading="lazy" decoding="async">`
+    : `<span class="restaurant-mark">${restaurant.mark}</span>`;
   const card = `
     <button class="restaurant-card${isPlaced ? " in-tier" : ""}${isSelected ? " is-selected" : ""}"
       type="button" draggable="true" data-restaurant="${restaurant.id}"
       aria-pressed="${isSelected}" aria-label="${restaurant.name}${isPlaced ? "، مصنف" : "، غير مصنف"}">
-      <span class="restaurant-icon" style="background:${restaurant.color}24;color:${restaurant.color}" aria-hidden="true">${restaurant.icon}</span>
+      <span class="restaurant-icon" style="background:${restaurant.color}24;color:${restaurant.color}" aria-hidden="true">${visual}</span>
       <span class="restaurant-name">${restaurant.name}<span class="restaurant-subtitle">${restaurant.subtitle}</span></span>
     </button>`;
   if (!isPlaced) return card;
@@ -168,7 +171,18 @@ function drawText(context, text, x, y, font, color, align = "right") {
   context.fillText(text, x, y);
 }
 
-function createPng() {
+async function loadLogoImages() {
+  const entries = await Promise.all(restaurants.filter((restaurant) => restaurant.logo).map((restaurant) => new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve([restaurant.id, image]);
+    image.onerror = () => reject(new Error(`Could not load logo: ${restaurant.logo}`));
+    image.src = new URL(restaurant.logo, document.baseURI).href;
+  })));
+  return new Map(entries);
+}
+
+async function createPng() {
+  const logoImages = await loadLogoImages();
   const scale = 2;
   const width = 1600;
   const margin = 64;
@@ -225,11 +239,21 @@ function createPng() {
       context.fillStyle = "#22243d";
       context.fill();
       roundedRect(context, x + cardWidth - 57, cardY + 13, 40, 40, 10);
-      context.fillStyle = restaurant.color;
-      context.globalAlpha = 0.22;
-      context.fill();
-      context.globalAlpha = 1;
-      drawText(context, restaurant.icon, x + cardWidth - 37, cardY + 34, "23px sans-serif", restaurant.color, "center");
+      const logoImage = logoImages.get(restaurant.id);
+      if (logoImage) {
+        context.fillStyle = "#ffffff";
+        context.fill();
+        const imageScale = Math.min(32 / logoImage.naturalWidth, 32 / logoImage.naturalHeight);
+        const imageWidth = logoImage.naturalWidth * imageScale;
+        const imageHeight = logoImage.naturalHeight * imageScale;
+        context.drawImage(logoImage, x + cardWidth - 37 - imageWidth / 2, cardY + 33 - imageHeight / 2, imageWidth, imageHeight);
+      } else {
+        context.fillStyle = restaurant.color;
+        context.globalAlpha = 0.22;
+        context.fill();
+        context.globalAlpha = 1;
+        drawText(context, restaurant.mark, x + cardWidth - 37, cardY + 34, "700 20px sans-serif", restaurant.color, "center");
+      }
       drawText(context, restaurant.name, x + cardWidth - 69, cardY + 29, "700 16px sans-serif", "#f5f2ff");
       drawText(context, restaurant.subtitle, x + cardWidth - 69, cardY + 51, "500 11px sans-serif", "#999bb3");
     });
@@ -260,7 +284,7 @@ async function savePng() {
 
 function shareOnX() {
   const siteUrl = window.location.href.split("#")[0];
-  const text = `تقييمي لمطاعم السعودية 🍽️\nوش رأيكم بترتيبي؟\nصنعت القائمة مع @T7l7o`;
+  const text = `تقييمي لمطاعم السعودية\nوش رأيكم بترتيبي؟\nصنعت القائمة مع @T7l7o`;
   const shareUrl = new URL("https://twitter.com/intent/tweet");
   shareUrl.searchParams.set("text", text);
   shareUrl.searchParams.set("url", siteUrl);

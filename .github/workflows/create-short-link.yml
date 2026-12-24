@@ -1,0 +1,24 @@
+name: Create short website link
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  create-short-link:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a free short link
+        id: short-link
+        shell: bash
+        run: |
+          short_url="$(curl --fail --silent --show-error --get \
+            --data-urlencode 'url=https://tlttmym-web.github.io/saudi-restaurant-tier-list/' \
+            'https://is.gd/create.php?format=simple')"
+          if [[ "$short_url" != https://is.gd/* ]]; then
+            echo "::error::Short-link service returned an unexpected response."
+            exit 1
+          fi
+          echo "Short link: $short_url" >> "$GITHUB_STEP_SUMMARY"

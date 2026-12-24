@@ -98,6 +98,8 @@ h1 span { color: #b59cff; }
 .restaurant-card.in-tier { width: 175px; min-height: 58px; padding-inline-start: 7px; }
 .restaurant-icon { display: grid; flex: 0 0 40px; place-items: center; width: 40px; height: 40px; border: 1px solid #ffffff1a; border-radius: 10px; font-size: 21px; line-height: 1; }
 .restaurant-card.in-tier .restaurant-icon { flex-basis: 36px; width: 36px; height: 36px; font-size: 19px; }
+.restaurant-logo { display: block; width: 100%; height: 100%; padding: 3px; border-radius: 8px; background: #fff; object-fit: contain; }
+.restaurant-mark { display: grid; width: 100%; height: 100%; place-items: center; font-family: Arial, sans-serif; font-size: 19px; font-weight: 800; }
 .restaurant-name { overflow: hidden; font-size: 11px; font-weight: 700; line-height: 1.55; text-overflow: ellipsis; }
 .restaurant-subtitle { display: block; color: #9a9bb2; font-size: 9px; font-weight: 500; }
 .return-card { display: grid; flex: 0 0 23px; place-items: center; width: 23px; height: 23px; border: 1px solid #ffffff14; border-radius: 7px; color: #c7c5d6; background: #ffffff08; cursor: pointer; }
@@ -140,6 +142,7 @@ h1 span { color: #b59cff; }
   .drop-placeholder { font-size: 9px; }
   .restaurant-card, .restaurant-card.in-tier { width: min(100%, 160px); min-height: 56px; gap: 7px; padding: 6px; }
   .restaurant-icon, .restaurant-card.in-tier .restaurant-icon { flex-basis: 34px; width: 34px; height: 34px; font-size: 18px; }
+  .restaurant-mark { font-size: 17px; }
   .restaurant-name { font-size: 10px; }
   .return-card { flex-basis: 21px; width: 21px; height: 21px; }
   .board-tip { max-width: 110px; font-size: 9px; text-align: left; }
