@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101225">
+    <meta name="description" content="رتّب أشهر المطاعم في السعودية وشارك قائمتك مع أصحابك.">
+    <title>تير ليست مطاعم السعودية | T7l7o</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="الرئيسية">
+          <span class="brand-mark">T</span>
+          <span>تير ليست <b>السعودية</b></span>
+        </a>
+        <a class="profile-chip" href="https://x.com/T7l7o" target="_blank" rel="noreferrer">
+          <span class="avatar" aria-hidden="true">T</span>
+          <span class="profile-copy"><small>بمشاركة</small><strong>@T7l7o</strong></span>
+          <span class="external-mark" aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="intro-copy">
+            <span class="eyebrow"><span class="pulse-dot"></span> رأيك هو الحكم</span>
+            <h1>مين يتصدّر <span>السفرة؟</span></h1>
+            <p>اسحب المطاعم لتصنيفها، أو اضغط على مطعم ثم اختر مرتبته. جهّز قائمتك وشاركها.</p>
+          </div>
+          <div class="intro-stats" aria-label="معلومات القائمة">
+            <span class="stat-number">15</span>
+            <span class="stat-label">مطعماً للاختيار</span>
+          </div>
+        </section>
+
+        <section class="action-bar" aria-label="إجراءات القائمة">
+          <div class="action-hint"><span class="hint-icon" aria-hidden="true">✦</span> <span id="progress-label">ابدأ بتصنيف المطاعم</span></div>
+          <div class="action-buttons">
+            <button class="button button-quiet" id="reset-button" type="button">إعادة الترتيب</button>
+            <button class="button button-save" id="save-button" type="button"><span aria-hidden="true">↓</span> حفظ PNG</button>
+            <button class="button button-share" id="share-button" type="button"><span aria-hidden="true">↗</span> تغريدة على X</button>
+          </div>
+        </section>
+
+        <section class="tier-board" aria-label="تصنيفات المطاعم">
+          <div class="board-heading">
+            <div>
+              <span class="section-kicker">رتّب على ذوقك</span>
+              <h2>قائمة التقييم</h2>
+            </div>
+            <span class="board-tip"><span aria-hidden="true">↙</span> اسحب أو اضغط للتصنيف</span>
+          </div>
+          <div class="tier-list" id="tier-list"></div>
+        </section>
+
+        <section class="restaurant-pool" aria-labelledby="pool-heading">
+          <div class="pool-heading">
+            <div>
+              <span class="section-kicker">اختيارات السفرة</span>
+              <h2 id="pool-heading">المطاعم <span id="remaining-count"></span></h2>
+            </div>
+            <p>اسحبها للتصنيف المناسب<br><span>أو اضغط على المطعم ثم على التصنيف</span></p>
+          </div>
+          <div class="restaurant-grid" id="restaurant-pool" aria-live="polite"></div>
+          <div class="empty-note" id="empty-note" hidden>صنّفت كل المطاعم — تستاهل جولة ثانية!</div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>صُنعت بحب لعشّاق الأكل</span>
+        <a href="https://x.com/T7l7o" target="_blank" rel="noreferrer"><span class="footer-avatar">T</span> @T7l7o <span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
