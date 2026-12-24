@@ -25,6 +25,7 @@ const restaurants = [
 ];
 
 const storageKey = "t7l7o-saudi-restaurant-tier-list-v1";
+const shortSiteUrl = "https://is.gd/HDybLE";
 const tierList = document.querySelector("#tier-list");
 const pool = document.querySelector("#restaurant-pool");
 const toast = document.querySelector("#toast");
@@ -283,13 +284,22 @@ async function savePng() {
 }
 
 function shareOnX() {
-  const siteUrl = window.location.href.split("#")[0];
   const text = `تقييمي لمطاعم السعودية\nوش رأيكم بترتيبي؟\nصنعت القائمة مع @T7l7o`;
   const shareUrl = new URL("https://twitter.com/intent/tweet");
   shareUrl.searchParams.set("text", text);
-  shareUrl.searchParams.set("url", siteUrl);
+  shareUrl.searchParams.set("url", shortSiteUrl);
   window.open(shareUrl.toString(), "_blank", "noopener,noreferrer");
   showToast("فتحنا مسودة التغريدة. احفظ PNG وأرفقها في X إذا تبي.");
+}
+
+async function copyShortLink() {
+  try {
+    await navigator.clipboard.writeText(shortSiteUrl);
+    showToast("تم نسخ الرابط المختصر.");
+  } catch (error) {
+    console.error("Could not copy the short link:", error);
+    showToast(`انسخ الرابط يدويًا: ${shortSiteUrl}`);
+  }
 }
 
 restore();
@@ -348,6 +358,7 @@ for (const dropTarget of [tierList, pool]) {
 }
 
 document.querySelector("#save-button").addEventListener("click", savePng);
+document.querySelector("#copy-link-button").addEventListener("click", copyShortLink);
 document.querySelector("#share-button").addEventListener("click", shareOnX);
 document.querySelector("#reset-button").addEventListener("click", () => {
   if (!Object.keys(assignments).length) {
